@@ -1,10 +1,4 @@
 <p align="center">
-  <a href="https://github.com/wellmanifest">
-    <img src="https://raw.githubusercontent.com/wellmanifest/logo/main/wellmanifest.svg" alt="WellManifest" width="420">
-  </a>
-</p>
-
-<p align="center">
   <strong>Jawne kontrakty. Deterministyczna walidacja. Ewolucyjne systemy.</strong>
 </p>
 
