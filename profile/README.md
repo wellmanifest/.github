@@ -12,11 +12,21 @@ zastępuje deterministycznych reguł ani dowodów wykonania.
 
 | Projekt | Rola |
 | :--- | :--- |
-| [**wellm**](https://github.com/wellmanifest/wellm) | Główny protokół manifestów, wielojęzyczny runtime typowanych DSL-i i warstwa sterowania URI Process. Normalizuje wiele formatów do wspólnego modelu z walidacją i strukturalnymi diagnostykami. |
-| [**dsl**](https://github.com/wellmanifest/dsl) | Standardy, kontrakty i testy zgodności dla współpracujących DSL-i. Definiuje wspólny rdzeń oraz wersjonowane profile bez wymuszania jednego monolitycznego języka. |
-| [**new-project**](https://github.com/wellmanifest/new-project) | Policy-as-code, onboarding i kontrola cyklu zmian dla ludzi oraz autonomicznych agentów. Dostarcza tickety, ograniczenia intencji i fail-closed governance. |
-| [**webpage.yaml**](https://github.com/wellmanifest/webpage.yaml) | Generator stron i komponentów sterowany modularnymi manifestami YAML, z dziedziczeniem szablonów oraz eksportem do wielu formatów. |
-| [**logo**](https://github.com/wellmanifest/logo) | Kanoniczne zasoby identyfikacji wizualnej organizacji WellManifest. |
+| [**wellm**](https://github.com/wellmanifest/wellm) | Główny protokół manifestów, wielojęzyczny runtime typowanych DSL-i i warstwa sterowania URI Process. |
+| [**dsl**](https://github.com/wellmanifest/dsl) | Wspólny rdzeń i testy zgodności dla niezależnych DSL-i bez jednego monolitycznego języka. |
+| [**new-project**](https://github.com/wellmanifest/new-project) | Policy-as-code, tickety, ograniczenia intencji i fail-closed governance dla ludzi oraz agentów. |
+| [**poa**](https://github.com/wellmanifest/poa) | Process-Oriented Architecture: zamknięte żądanie, plan, grant i receipt bez ukrytej władzy wykonania. |
+| [**git-lifecycle**](https://github.com/wellmanifest/git-lifecycle) | Bezpieczny cykl repozytorium: seed, review, integracja, wydanie i sprzątanie workspace. |
+| [**ticket-lifecycle**](https://github.com/wellmanifest/ticket-lifecycle) | Cykl ticketu: alokacja, intencja, walidacja, publikacja i zamknięcie bez traktowania prozy modelu jako zgody. |
+| [**account-runtime**](https://github.com/wellmanifest/account-runtime) | Graf kont i izolowany runtime narzędzi, bez przenoszenia poświadczeń. |
+| [**deployment**](https://github.com/wellmanifest/deployment) | Neutralny względem wykonawcy kontrakt wdrożenia i wiązania celu. |
+| [**logs**](https://github.com/wellmanifest/logs) | Deterministyczna płaszczyzna sterowania typowanymi logami i błędami. |
+| [**saas-lifecycle**](https://github.com/wellmanifest/saas-lifecycle) | Neutralny wobec operatora płatności cykl signup, trial, subskrypcji i provisioningu. |
+| [**product-lifecycle**](https://github.com/wellmanifest/product-lifecycle) | Katalog produktów i usług: wydanie, dostępność według jurysdykcji, wycofanie i sunset. |
+| [**legal-lifecycle**](https://github.com/wellmanifest/legal-lifecycle) | Paczki prawne: licencje, polityki i reguły lokalizacji bez porady prawnej i bez danych osobowych. |
+| [**agent**](https://github.com/wellmanifest/agent) | Role agentów: diagnoza, naprawa przez PR, niezależna walidacja, obserwacja i lease sekretów. |
+| [**webpage.yaml**](https://github.com/wellmanifest/webpage.yaml) | Generator stron sterowany modularnymi manifestami YAML. |
+| [**logo**](https://github.com/wellmanifest/logo) | Kanoniczne zasoby identyfikacji wizualnej organizacji. |
 
 ## Projekty dostępne dla członków organizacji
 
@@ -25,36 +35,45 @@ dla kont mających odpowiednie uprawnienia.
 
 | Projekt | Rola |
 | :--- | :--- |
-| [**lifecycle**](https://github.com/wellmanifest/lifecycle) 🔒 | Deterministyczny DSL do opisywania stanów, dozwolonych przejść, wymaganych dowodów, odrzuconych operacji i stabilnych kodów diagnostycznych. |
-| [**incubator**](https://github.com/wellmanifest/incubator) 🔒 | Kontrolowana przestrzeń dla propozycji, eksperymentów i kandydatów, które nie są jeszcze gotowe na samodzielny projekt produkcyjny. |
+| [**lifecycle**](https://github.com/wellmanifest/lifecycle) 🔒 | Deterministyczny DSL do opisywania stanów, dozwolonych przejść, wymaganych dowodów i diagnostyk. |
+| [**incubator**](https://github.com/wellmanifest/incubator) 🔒 | Przestrzeń dla propozycji i kandydatów, które nie są jeszcze samodzielnym projektem. |
 
 ## Jak projekty współpracują
 
 ```mermaid
 flowchart LR
-    NP[new-project<br/>governance] --> DSL[dsl<br/>wspólne kontrakty]
-    NP --> LC[lifecycle<br/>cykle i przejścia]
-    DSL --> WM[wellm<br/>protokół i runtime]
-    LC --> WM
-    WM --> WEB[webpage.yaml<br/>manifesty aplikacyjne]
-    INC[incubator<br/>propozycje i eksperymenty] --> DSL
-    INC --> WM
+    NP[new-project] --> DSL[dsl]
+    NP --> TL[ticket-lifecycle]
+    NP --> GL[git-lifecycle]
+    DSL --> POA[poa]
+    POA --> SAAS[saas-lifecycle]
+    PL[product-lifecycle] --> SAAS
+    LL[legal-lifecycle] --> SAAS
+    AG[agent] --> SAAS
+    SAAS --> DEP[deployment]
+    SAAS --> AR[account-runtime]
+    POA --> WM[wellm]
+    DSL --> WM
+    WM --> WEB[webpage.yaml]
+    INC[incubator] --> DSL
 ```
 
-- `new-project` określa, jak bezpiecznie planować, zatwierdzać i weryfikować
-  zmiany.
-- `dsl` i `lifecycle` standaryzują znaczenie kontraktów oraz ich cykle życia.
-- `wellm` przenosi te kontrakty do wspólnego protokołu i wykonywalnego runtime.
-- `webpage.yaml` pokazuje wykorzystanie modularnych manifestów w generowaniu
-  aplikacji.
-- `incubator` przechowuje pracę eksperymentalną do czasu uzyskania dowodów i
-  decyzji o promocji.
+- `new-project`, `ticket-lifecycle` i `git-lifecycle` określają, jak planować,
+  zatwierdzać i integrować zmianę.
+- `dsl` i `poa` standaryzują znaczenie kontraktu oraz granicę planu, grantu i
+  dowodu.
+- `product-lifecycle` i `legal-lifecycle` opisują *co* i *gdzie* wolno oferować;
+  `saas-lifecycle` opisuje rozliczenie i provisioning.
+- `agent` oddziela tożsamości diagnozy, naprawy i walidacji.
+- `wellm` przenosi kontrakty do runtime; `webpage.yaml` pokazuje manifest
+  aplikacyjny.
 
 ## Zasady
 
 - wersjonujemy kontrakty i przypinamy źródła do niezmiennych rewizji;
 - walidacja deterministyczna jest źródłem prawdy dla poprawności kontraktu;
 - oddzielamy propozycję, zgodę, uprawnienie, wykonanie i dowód rezultatu;
+- Repair i Validator nie mogą dzielić tożsamości;
 - replay pozostaje wolny od skutków ubocznych, a cofnięcie tworzy kompensujące
   zdarzenie zamiast usuwać historię;
 - automatyzacja i LLM-y wspierają decyzje, ale nie tworzą samodzielnie
