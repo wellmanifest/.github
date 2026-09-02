@@ -81,3 +81,22 @@ flowchart LR
 
 Zasady współpracy i uruchamiania nowych projektów znajdują się w
 [`wellmanifest/new-project`](https://github.com/wellmanifest/new-project).
+
+## HOME vs ADOPT
+
+Wellmanifest **jest właścicielem** standardów (paczki, DSL-e, governance). Uruchamiane
+CLI, demony i serwisy produktowe **mieszkają** w organizacji produktowej
+(`subactor`, `semcod`). Fraza „w ramach wellmanifest” oznacza **ADOPT**
+paczki, nie **HOME** repozytorium.
+
+Zamknięty słownik (ludzie i LLM-y):
+
+| Pole | Wartości | Znaczenie |
+| :--- | :--- | :--- |
+| `HOME` | `wellmanifest` \| `subactor` \| `semcod` | Org, która **jest właścicielem repo** |
+| `SHAPE` | `domain_pack` \| `runtime_service` \| `both` | Paczka wzorca vs runtime |
+| `ADOPT` | `wellmanifest/{new-project,dsl,logs,…}` | Które paczki **wdrożyć**; to nie jest HOME |
+| `runtimeOwner` | jak `HOME` | Kto **odpala** CLI/demona |
+
+`runtime_service` nie może mieć `HOME wellmanifest`. Wtedy: `HOME subactor`
+lub `HOME semcod` i `ADOPT wellmanifest/…`.
